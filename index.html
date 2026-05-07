@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalimbari Gaon — Field Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Satisfy&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --forest:#1a3d2b;
+  --moss:#2e6b4f;
+  --sage:#6b9e7e;
+  --mint:#a8d5b5;
+  --cream:#faf7f2;
+  --warm:#f5ede0;
+  --amber:#c8874a;
+  --gold:#d4a96a;
+  --text:#2c2c2c;
+  --soft:#6b7280;
+}
+
+html{scroll-behavior:smooth}
+
+.watermark{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-35deg);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,14vw,10rem);
+  font-weight:600;
+  font-style:italic;
+  letter-spacing:0.05em;
+  color:rgba(26,61,43,0.10);
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+  z-index:9998;
+  text-shadow:0 0 40px rgba(26,61,43,0.05);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--warm)}
+::-webkit-scrollbar-thumb{background:var(--sage);border-radius:3px}
+
+.hero{
+  min-height:100vh;
+  background:var(--forest);
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%,rgba(46,107,79,0.6) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%,rgba(107,158,126,0.3) 0%,transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,#0d2418 0%,#1a3d2b 100%);
+}
+
+.leaf{
+  position:absolute;
+  border-radius:50% 5% 50% 5%;
+  opacity:0.08;
+  animation:float linear infinite;
+}
+.leaf:nth-child(1){width:120px;height:60px;background:var(--mint);top:10%;left:5%;animation-duration:18s;animation-delay:-3s;transform:rotate(30deg)}
+.leaf:nth-child(2){width:80px;height:40px;background:var(--sage);top:60%;left:85%;animation-duration:22s;animation-delay:-8s;transform:rotate(-45deg)}
+.leaf:nth-child(3){width:160px;height:80px;background:var(--mint);top:30%;left:70%;animation-duration:25s;animation-delay:-15s;transform:rotate(60deg)}
+.leaf:nth-child(4){width:60px;height:30px;background:var(--gold);top:80%;left:15%;animation-duration:20s;animation-delay:-6s;transform:rotate(-20deg)}
+.leaf:nth-child(5){width:100px;height:50px;background:var(--sage);top:50%;left:40%;animation-duration:28s;animation-delay:-12s;transform:rotate(15deg)}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(30deg);opacity:0.08}
+  50%{opacity:0.15}
+  100%{transform:translateY(-100vh) rotate(80deg);opacity:0}
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:40px 20px;
+  animation:heroReveal 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes heroReveal{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-tag{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--mint);border:1px solid rgba(168,213,181,0.4);
+  padding:6px 20px;border-radius:100px;margin-bottom:28px;
+  background:rgba(168,213,181,0.08);
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:300;color:#fff;
+  line-height:1.05;letter-spacing:-0.02em;
+  margin-bottom:16px;
+}
+
+.hero h1 em{font-style:italic;color:var(--mint)}
+
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.6);font-weight:300;letter-spacing:0.05em;margin-bottom:8px}
+.hero-meta{font-size:0.85rem;color:rgba(255,255,255,0.4);letter-spacing:0.08em}
+
+.hero-divider{
+  width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--mint),transparent);
+  margin:30px auto;
+}
+
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,0.35);font-size:0.75rem;letter-spacing:0.15em;
+  text-transform:uppercase;animation:pulse 2s ease-in-out infinite;
+}
+.scroll-hint::after{
+  content:'';display:block;width:1px;height:40px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent);
+  margin:8px auto 0;
+}
+
+@keyframes pulse{0%,100%{opacity:0.35}50%{opacity:0.7}}
+
+nav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(250,247,242,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(107,158,126,0.15);
+  padding:0 20px;
+}
+
+.nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;
+}
+
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;color:var(--forest);
+  text-decoration:none;
+}
+
+.nav-links{list-style:none;display:flex;gap:4px;flex-wrap:wrap}
+
+.nav-links a{
+  text-decoration:none;color:var(--soft);
+  font-size:0.8rem;padding:6px 14px;border-radius:100px;
+  transition:all 0.25s;letter-spacing:0.03em;
+}
+
+.nav-links a:hover{background:var(--forest);color:#fff}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+.cert-section{padding:60px 24px}
+
+.cert-card{
+  background:#fff;border-radius:20px;
+  border:2px solid rgba(107,158,126,0.2);
+  padding:50px;margin-bottom:30px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 40px rgba(26,61,43,0.06);
+}
+
+.cert-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--forest),var(--sage),var(--mint));
+}
+
+.cert-card::after{content:'✦';position:absolute;top:20px;right:30px;font-size:2rem;color:rgba(107,158,126,0.15)}
+
+.cert-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:600;color:var(--forest);
+  text-align:center;margin-bottom:24px;letter-spacing:0.05em;
+}
+
+.cert-card p{color:var(--soft);line-height:1.8;font-size:0.95rem;margin-bottom:16px}
+
+.sig-block{margin-top:40px;display:flex;gap:60px;flex-wrap:wrap}
+.sig-item{flex:1;min-width:180px}
+.sig-line{height:1px;background:linear-gradient(90deg,var(--text),transparent);margin-bottom:8px}
+.sig-label{font-size:0.8rem;color:var(--soft);letter-spacing:0.05em}
+
+.section-header{display:flex;align-items:flex-end;gap:16px;margin-bottom:36px}
+
+.section-num{
+  font-family:'Satisfy',cursive;
+  font-size:5rem;color:rgba(107,158,126,0.18);
+  line-height:1;flex-shrink:0;
+}
+
+.section-tag{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:600;color:var(--forest);
+  line-height:1.1;
+}
+
+.content-section{
+  padding:60px 24px;
+  border-bottom:1px solid rgba(107,158,126,0.1);
+}
+
+.content-section:nth-child(even){background:rgba(168,213,181,0.05)}
+
+.prose p{line-height:1.9;color:var(--text);font-size:0.97rem;margin-bottom:18px;font-weight:300}
+.prose h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin:32px 0 12px;font-weight:600}
+.prose h4{font-size:1rem;color:var(--moss);font-weight:500;margin:20px 0 10px;letter-spacing:0.03em}
+
+.hl{background:linear-gradient(120deg,rgba(200,135,74,0.15),rgba(200,135,74,0.25));color:var(--amber);padding:1px 8px;border-radius:4px;font-weight:500}
+
+.info-box{
+  background:linear-gradient(135deg,rgba(168,213,181,0.15),rgba(107,158,126,0.08));
+  border-left:3px solid var(--sage);
+  border-radius:0 12px 12px 0;
+  padding:20px 24px;margin:24px 0;
+}
+.info-box p,.info-box li{font-size:0.92rem;color:var(--text);line-height:1.8}
+
+.quote-box{
+  background:var(--warm);border-radius:16px;
+  padding:28px 32px;margin:24px 0;
+  position:relative;
+}
+.quote-box::before{
+  content:'"';
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;color:rgba(200,135,74,0.2);
+  position:absolute;top:-10px;left:16px;line-height:1;
+}
+.quote-box p{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--text);line-height:1.7;position:relative;z-index:1}
+
+.fancy-list{list-style:none;margin:16px 0 24px}
+.fancy-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(107,158,126,0.1);font-size:0.93rem;color:var(--text);line-height:1.7}
+.fancy-list li::before{content:'◆';color:var(--sage);font-size:0.5rem;margin-top:8px;flex-shrink:0}
+.fancy-list.ordered{counter-reset:li}
+.fancy-list.ordered li{counter-increment:li}
+.fancy-list.ordered li::before{content:counter(li);width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-size:0.7rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+
+.photo-card{
+  background:linear-gradient(135deg,rgba(107,158,126,0.08),rgba(168,213,181,0.12));
+  border:2px dashed rgba(107,158,126,0.3);
+  border-radius:16px;padding:40px 20px;
+  text-align:center;margin:24px 0;
+  transition:all 0.3s;cursor:default;
+}
+.photo-card:hover{background:linear-gradient(135deg,rgba(107,158,126,0.14),rgba(168,213,181,0.2));border-color:var(--sage)}
+.photo-icon{font-size:2.5rem;margin-bottom:12px;display:block}
+.photo-label{font-size:0.82rem;color:var(--sage);letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+
+.table-wrap{overflow-x:auto;margin:24px 0;border-radius:16px;box-shadow:0 4px 24px rgba(26,61,43,0.08)}
+table{width:100%;border-collapse:collapse;background:#fff}
+thead tr{background:var(--forest)}
+th{color:#fff;font-weight:400;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;padding:16px 20px;text-align:left}
+td{padding:14px 20px;font-size:0.9rem;border-bottom:1px solid rgba(107,158,126,0.1)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(168,213,181,0.07)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:28px 0}
+
+.stat-card{
+  background:var(--forest);border-radius:16px;padding:28px 20px;
+  text-align:center;position:relative;overflow:hidden;
+  transition:transform 0.3s;
+}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(168,213,181,0.2),transparent 70%)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--mint);line-height:1;position:relative;z-index:1}
+.stat-label{font-size:0.78rem;color:rgba(255,255,255,0.7);margin-top:8px;letter-spacing:0.08em;text-transform:uppercase;position:relative;z-index:1}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.chip{background:#fff;border:1.5px solid rgba(107,158,126,0.3);border-radius:100px;padding:8px 20px;font-size:0.85rem;color:var(--forest);font-weight:500;transition:all 0.25s;cursor:default}
+.chip:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+
+.worship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0}
+.worship-card{background:#fff;border-radius:16px;border:1px solid rgba(107,158,126,0.15);padding:24px 20px;text-align:center;box-shadow:0 4px 16px rgba(26,61,43,0.05);transition:transform 0.3s,box-shadow 0.3s}
+.worship-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(26,61,43,0.1)}
+.worship-icon{font-size:2.2rem;margin-bottom:12px;display:block}
+.worship-name{font-size:0.88rem;font-weight:500;color:var(--forest);line-height:1.4}
+.worship-type{font-size:0.75rem;color:var(--sage);margin-top:4px;letter-spacing:0.05em}
+
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.challenge-card{background:#fff;border-radius:16px;padding:24px;border-left:4px solid;box-shadow:0 4px 16px rgba(26,61,43,0.05)}
+.challenge-card.red{border-color:#e07070}
+.challenge-card.amber{border-color:var(--amber)}
+.challenge-card.blue{border-color:#7098c8}
+.challenge-card.green{border-color:var(--sage)}
+.challenge-card h4{font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:8px}
+.challenge-card p{font-size:0.85rem;color:var(--soft);line-height:1.6}
+
+.steps{margin:24px 0}
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(107,158,126,0.1);align-items:flex-start}
+.step-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--moss));color:#fff;font-size:0.85rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-text{font-size:0.93rem;color:var(--text);line-height:1.7;padding-top:8px}
+
+.facility-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.facility-item{background:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 12px rgba(26,61,43,0.05);border:1px solid rgba(107,158,126,0.1);transition:all 0.25s}
+.facility-item:hover{box-shadow:0 6px 24px rgba(26,61,43,0.1);transform:translateY(-2px)}
+.fac-icon{font-size:1.8rem;flex-shrink:0}
+.fac-name{font-size:0.88rem;font-weight:500;color:var(--forest)}
+.fac-note{font-size:0.77rem;color:var(--soft);margin-top:2px}
+.fac-badge{margin-left:auto;padding:2px 10px;border-radius:100px;font-size:0.7rem;font-weight:500}
+.badge-ok{background:rgba(107,158,126,0.15);color:var(--moss)}
+.badge-warn{background:rgba(200,135,74,0.15);color:var(--amber)}
+.badge-poor{background:rgba(224,112,112,0.15);color:#c05050}
+
+.reflection{background:var(--forest);border-radius:24px;padding:50px;color:#fff;position:relative;overflow:hidden;margin:24px 0}
+.reflection::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(168,213,181,0.15),transparent 70%)}
+.reflection p{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;color:rgba(255,255,255,0.9);line-height:1.8;margin-bottom:16px;position:relative;z-index:1}
+.reflection p:last-child{margin-bottom:0}
+
+/* ── CHARTS SECTION ── */
+.charts-section{padding:60px 24px;background:linear-gradient(135deg,rgba(26,61,43,0.03),rgba(168,213,181,0.06))}
+
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;margin:28px 0}
+
+.chart-card{
+  background:#fff;border-radius:20px;padding:28px;
+  box-shadow:0 4px 24px rgba(26,61,43,0.08);
+  border:1px solid rgba(107,158,126,0.12);
+  position:relative;overflow:hidden;
+}
+.chart-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--forest),var(--sage),var(--mint))}
+
+.chart-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:600;color:var(--forest);
+  margin-bottom:6px;
+}
+.chart-subtitle{font-size:0.78rem;color:var(--sage);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:20px}
+
+.chart-note{
+  font-size:0.78rem;color:var(--soft);
+  margin-top:14px;padding-top:14px;
+  border-top:1px solid rgba(107,158,126,0.15);
+  line-height:1.6;
+  font-style:italic;
+}
+
+.chart-full{grid-column:1/-1}
+
+.data-note-box{
+  background:linear-gradient(135deg,rgba(200,135,74,0.1),rgba(200,135,74,0.05));
+  border:1.5px solid rgba(200,135,74,0.3);
+  border-radius:14px;padding:20px 24px;margin:20px 0;
+}
+.data-note-box p{font-size:0.88rem;color:var(--text);line-height:1.7}
+.data-note-box strong{color:var(--amber)}
+
+/* ── POPULATION & LITERACY SECTION ── */
+.pop-lit-section{padding:60px 24px}
+
+.highlight-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+
+.highlight-card{
+  border-radius:20px;padding:30px 20px;text-align:center;position:relative;overflow:hidden;
+}
+.highlight-card.green-card{background:linear-gradient(135deg,var(--forest),var(--moss))}
+.highlight-card.amber-card{background:linear-gradient(135deg,#8b5e2a,var(--amber))}
+.highlight-card.blue-card{background:linear-gradient(135deg,#2a4a7f,#4a7ab5)}
+.highlight-card.teal-card{background:linear-gradient(135deg,#1a5f5f,#2e9e9e)}
+
+.highlight-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(255,255,255,0.15),transparent 70%)}
+
+.hc-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:#fff;line-height:1;position:relative;z-index:1}
+.hc-label{font-size:0.75rem;color:rgba(255,255,255,0.75);margin-top:8px;letter-spacing:0.08em;text-transform:uppercase;position:relative;z-index:1}
+.hc-note{font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:4px;position:relative;z-index:1}
+
+/* ── FAQ / RAQ SECTION ── */
+.faq-section{padding:60px 24px}
+
+.faq-grid{margin:28px 0}
+
+.faq-item{
+  background:#fff;border-radius:16px;
+  border:1px solid rgba(107,158,126,0.15);
+  margin-bottom:16px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(26,61,43,0.04);
+  transition:box-shadow 0.3s;
+}
+.faq-item:hover{box-shadow:0 6px 24px rgba(26,61,43,0.1)}
+
+.faq-q{
+  padding:20px 24px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:16px;
+  background:#fff;border:none;width:100%;text-align:left;
+}
+
+.faq-q-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--forest);color:#fff;
+  font-size:0.75rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+.faq-q-text{
+  flex:1;
+}
+
+.faq-q-main{
+  font-size:0.95rem;font-weight:500;color:var(--forest);
+  line-height:1.5;
+}
+
+.faq-q-sub{
+  font-size:0.8rem;color:var(--sage);margin-top:3px;
+  font-style:italic;
+}
+
+.faq-arrow{
+  color:var(--sage);font-size:1rem;transition:transform 0.3s;
+  flex-shrink:0;margin-top:4px;
+}
+
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.faq-item.open .faq-a{max-height:800px}
+
+.faq-a-inner{
+  padding:0 24px 24px 72px;
+  border-top:1px solid rgba(107,158,126,0.1);
+  padding-top:16px;
+}
+
+.faq-a-inner .eng{
+  font-size:0.92rem;color:var(--text);line-height:1.8;margin-bottom:12px;
+}
+
+.faq-a-inner .hinglish{
+  font-size:0.88rem;color:var(--soft);line-height:1.8;
+  background:rgba(168,213,181,0.08);
+  border-left:3px solid var(--mint);
+  padding:10px 16px;border-radius:0 8px 8px 0;
+  font-style:italic;
+}
+
+.faq-a-inner .hinglish::before{
+  content:'🗣️ Hinglish: ';
+  font-style:normal;color:var(--sage);font-weight:500;font-size:0.78rem;display:block;margin-bottom:4px;
+}
+
+.faq-category{
+  display:inline-block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;margin-bottom:8px;
+}
+.cat-research{background:rgba(107,158,126,0.15);color:var(--moss)}
+.cat-graph{background:rgba(200,135,74,0.15);color:var(--amber)}
+.cat-india{background:rgba(112,152,200,0.15);color:#4a6fa5}
+
+/* SOCIO-ECONOMIC SECTION */
+.socio-section{padding:60px 24px;background:rgba(26,61,43,0.02)}
+
+.econ-structure{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;margin:28px 0;
+}
+
+.econ-card{
+  background:#fff;border-radius:18px;padding:28px 24px;
+  box-shadow:0 4px 20px rgba(26,61,43,0.06);
+  border-top:4px solid;
+  transition:transform 0.3s;
+}
+.econ-card:hover{transform:translateY(-4px)}
+.econ-card.primary{border-color:var(--forest)}
+.econ-card.secondary{border-color:var(--amber)}
+.econ-card.tertiary{border-color:#7098c8}
+
+.econ-sector{
+  font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:10px;font-weight:500;
+}
+.primary .econ-sector{color:var(--forest)}
+.secondary .econ-sector{color:var(--amber)}
+.tertiary .econ-sector{color:#4a6fa5}
+
+.econ-card h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:12px}
+.econ-card ul{list-style:none}
+.econ-card ul li{font-size:0.85rem;color:var(--soft);padding:5px 0;border-bottom:1px solid rgba(107,158,126,0.08);display:flex;gap:8px;align-items:center}
+.econ-card ul li::before{content:'→';color:var(--sage)}
+
+.indicator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+
+.indicator-card{
+  background:#fff;border-radius:16px;padding:20px 24px;
+  display:flex;gap:14px;align-items:flex-start;
+  box-shadow:0 2px 12px rgba(26,61,43,0.05);
+  border:1px solid rgba(107,158,126,0.1);
+}
+
+.ind-icon{font-size:1.8rem;flex-shrink:0}
+.ind-label{font-size:0.85rem;font-weight:500;color:var(--forest)}
+.ind-status{font-size:0.78rem;margin-top:4px}
+.ind-status.pos{color:var(--moss)}
+.ind-status.neg{color:#c05050}
+
+/* QA Section */
+.qa-section{padding:60px 24px;background:var(--warm)}
+
+.qa-item{
+  background:#fff;border-radius:16px;padding:24px 28px;
+  margin-bottom:16px;
+  border-left:4px solid var(--sage);
+  box-shadow:0 2px 12px rgba(26,61,43,0.04);
+}
+.qa-q{font-size:0.95rem;font-weight:500;color:var(--forest);margin-bottom:12px;display:flex;gap:10px}
+.qa-q::before{content:'Q';background:var(--forest);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;margin-top:2px}
+.qa-a{font-size:0.9rem;color:var(--text);line-height:1.8;padding-left:32px}
+
+footer{background:var(--forest);color:rgba(255,255,255,0.8);text-align:center;padding:50px 24px}
+footer .f-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;margin-bottom:12px}
+footer p{font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.55)}
+footer .f-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(168,213,181,0.5),transparent);margin:20px auto}
+
+.back-top{
+  position:fixed;bottom:30px;right:30px;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--forest);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;text-decoration:none;
+  box-shadow:0 4px 16px rgba(26,61,43,0.3);
+  transition:all 0.3s;opacity:0;pointer-events:none;
+  z-index:998;
+}
+.back-top.show{opacity:1;pointer-events:all}
+.back-top:hover{transform:translateY(-4px);background:var(--moss)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .cert-card{padding:30px 24px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .sig-block{flex-direction:column;gap:30px}
+  .hero h1{font-size:3rem}
+  .content-section{padding:40px 16px}
+  .wrap{padding:0 16px}
+  .section-num{font-size:3.5rem}
+  .section-title{font-size:1.8rem}
+  .reflection{padding:32px 24px}
+  .chart-grid{grid-template-columns:1fr}
+  .chart-full{grid-column:1}
+  .faq-a-inner{padding-left:24px}
+}
+
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Progress bars for occupation */
+.occ-bar-wrap{margin:24px 0}
+.occ-bar-item{margin-bottom:16px}
+.occ-bar-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem}
+.occ-bar-label span:first-child{color:var(--text);font-weight:500}
+.occ-bar-label span:last-child{color:var(--sage);font-weight:500}
+.occ-bar-track{height:10px;background:rgba(107,158,126,0.15);border-radius:100px;overflow:hidden}
+.occ-bar-fill{height:100%;border-radius:100px;transition:width 1.5s cubic-bezier(0.16,1,0.3,1);width:0}
+.occ-bar-fill.agri{background:linear-gradient(90deg,var(--forest),var(--sage))}
+.occ-bar-fill.wage{background:linear-gradient(90deg,var(--amber),#e8a870)}
+.occ-bar-fill.tea{background:linear-gradient(90deg,#2e6b4f,var(--mint))}
+.occ-bar-fill.biz{background:linear-gradient(90deg,#7098c8,#a8c4e8)}
+.occ-bar-fill.other{background:linear-gradient(90deg,#9b7ec8,#c4a8e8)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+
+  <div class="hero-content">
+    <span class="hero-tag">🌿 Rural Geography Field Study</span>
+    <h1>Field Report on<br><em>Dalimbari Gaon</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">West Karbi Anglong District, Assam</p>
+    <p class="hero-meta">Amri Development Block &nbsp;·&nbsp; Academic Field Visit</p>
+  </div>
+
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Dalimbari</a>
+    <ul class="nav-links">
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#geography">Geography</a></li>
+      <li><a href="#settlement">Settlement</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#socio">Socio-Economic</a></li>
+      <li><a href="#charts">Data & Graphs</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#challenges">Challenges</a></li>
+      <li><a href="#raq">RAQ</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- CERTIFICATE & DECLARATION -->
+<div class="cert-section wrap">
+  <div class="cert-card fade-in">
+    <div class="cert-title">✦ Certificate ✦</div>
+    <p>This is to certify that <strong>____________ (Name)</strong> of <strong>____________ (Class/Semester)</strong>
+    has successfully completed the field report titled <strong>"Field Report on Dalimbari Gaon, West Karbi Anglong, Assam"</strong>
+    under my guidance. This report is based on the student's field visit, observation, and collection of local information.</p>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line"></div>
+        <div class="sig-label">Teacher/Guide Signature</div>
+        <div class="sig-label">Name: ____________</div>
+        <div class="sig-label">Designation: ____________</div>
+        <div class="sig-label">Date: ____________</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-card fade-in">
+    <div class="cert-title">✦ Declaration ✦</div>
+    <p>I, <strong>____________ (Name)</strong>, declare that this project titled <strong>"Field Report on Dalimbari Gaon,
+    West Karbi Anglong, Assam"</strong> is my original work based on my field visit, observations, and information
+    collected from local sources. This work has not been submitted earlier for any other examination.</p>
+    <div class="sig-block">
+      <div class="sig-item">
+        <div class="sig-line"></div>
+        <div class="sig-label">Student Signature</div>
+        <div class="sig-label">Date: ____________</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACKNOWLEDGEMENT -->
+<div class="content-section" id="ack">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">✦</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Gratitude</div>
+        <div class="section-title">Acknowledgement</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>I would like to express my sincere gratitude to my teacher/guide for providing guidance and support in completing
+      this field report. I am also thankful to the residents of <span class="hl">Dalimbari Gaon</span> who graciously
+      shared information and helped me understand the village conditions, facilities, and daily life. This visit helped
+      me connect textbook knowledge with real rural situations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="content-section" id="intro">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Overview</div>
+        <div class="section-title">Introduction</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>As part of my field study, I visited <span class="hl">Dalimbari Gaon</span>, located in the <strong>West Karbi Anglong
+      district of Assam</strong>, under the <strong>Amri Development Block</strong>. The village is known for its rural setting,
+      greenery, and a landscape shaped by hills, forest patches, streams/rivers, and low-lying areas.</p>
+      <p>Dalimbari is mainly inhabited by the <strong>Karbi community</strong> and has a strong community life. Along with the
+      Karbi majority, other communities and religions also live here, making the village socially diverse. The daily life of
+      villagers is closely linked with agriculture, local markets, small wage work, and nearby plantation-related activities.</p>
+    </div>
+    <div class="photo-card">
+      <span class="photo-icon">🏞️</span>
+      <div class="photo-label">Plate 1 — General landscape view of Dalimbari Gaon</div>
+    </div>
+  </div>
+</div>
+
+<!-- OBJECTIVES -->
+<div class="content-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Purpose</div>
+        <div class="section-title">Objectives of the Study</div>
+      </div>
+    </div>
+    <ul class="fancy-list ordered">
+      <li>To understand the <strong>physical and geographical features</strong> of Dalimbari Gaon.</li>
+      <li>To study the <strong>settlement pattern</strong> and different habitation/locality divisions.</li>
+      <li>To observe the status of <strong>water supply, education, health, roads, transport and infrastructure</strong>.</li>
+      <li>To identify the <strong>economic activities</strong> such as farming, wage labour, and tea garden-related employment.</li>
+      <li>To record the village <strong>problems and needs</strong> and give suitable suggestions.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- METHODOLOGY -->
+<div class="content-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Approach</div>
+        <div class="section-title">Methodology</div>
+      </div>
+    </div>
+    <ul class="fancy-list">
+      <li><strong>Direct observation:</strong> roads, market, schools, water points, public places.</li>
+      <li><strong>Transect walk:</strong> moving from the bazar/market area towards the playground area, then towards hillside (Phukrap side) and other habitations.</li>
+      <li><strong>Informal discussion with villagers:</strong> to confirm school names, facilities, local area names, water and transport situation.</li>
+      <li><strong>Listing method:</strong> preparing a list of schools, facilities, and worship places.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- GEOGRAPHY -->
+<div class="content-section" id="geography">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Physical Setting</div>
+        <div class="section-title">Location & Geography</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Dalimbari Gaon lies within <strong>West Karbi Anglong</strong>, a district characterized by hills and valleys.
+      The village is connected to nearby areas through rural roads, but connectivity becomes difficult during monsoon
+      due to weak and broken stretches.</p>
+      <p>A notable regional point is the <span class="hl">Basundari border area</span>, which marks the boundary
+      between West Karbi Anglong and Nagaon district.</p>
+    </div>
+    <div class="photo-card">
+      <span class="photo-icon">🗺️</span>
+      <div class="photo-label">Plate 2 — Hand-drawn location map: Assam → West Karbi Anglong → Dalimbari</div>
+    </div>
+
+    <div class="prose">
+      <h3>Relief and Terrain</h3>
+    </div>
+    <ul class="fancy-list">
+      <li><strong>Lower zones:</strong> market area, cultivation land, and active movement of people.</li>
+      <li><strong>Uphill/hillside zones:</strong> habitations extend towards upper areas (Phukrap side) with slopes and forest patches.</li>
+    </ul>
+    <div class="info-box">
+      <p><strong>Sub-tropical climate:</strong> Heavy monsoon rainfall makes roads muddy and broken; mild winters; warm summers with increased water demand.</p>
+    </div>
+    <div class="prose">
+      <h3>Drainage & Water Bodies</h3>
+      <p>Water bodies are among the most important natural features of Dalimbari. The <strong>Chinanadi</strong> stream supports daily needs and agriculture. The <strong>Naudubi River</strong> is another important natural resource.</p>
+    </div>
+    <div class="photo-card">
+      <span class="photo-icon">🌊</span>
+      <div class="photo-label">Plate 3 — Hilly terrain and vegetation | Plate 4 — Chinanadi stream | Plate 5 — Naudubi River</div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTLEMENT -->
+<div class="content-section" id="settlement">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Community Layout</div>
+        <div class="section-title">Settlement Pattern</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Dalimbari is not one single compact settlement — it spreads across several distinct localities and habitations, each with its own character.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">🏪 Bazar / Market Area</span>
+      <span class="chip">🏘️ Chinani Engleng Gaon</span>
+      <span class="chip">🌿 Rongpi Gaon</span>
+      <span class="chip">🌾 Phancho Gaon</span>
+      <span class="chip">🌲 Langtababa</span>
+      <span class="chip">⛳ Dalimbari Garo Gaon</span>
+      <span class="chip">⛰️ Phukrap Garo Gaon</span>
+      <span class="chip">🆕 Markhang</span>
+      <span class="chip">🔲 Basundari (Border)</span>
+    </div>
+    <div class="info-box">
+      <p><strong>Map idea:</strong> Market/Bazar → Playground (Dalimbari Garo Gaon) → uphill (Phukrap) → Markhang → Basundari border. Mark Chinanadi/Naudubi side and tea garden areas.</p>
+    </div>
+    <div class="prose">
+      <h3>Housing</h3>
+      <p>Traditional rural house types are common — bamboo/wood construction is visible, often with tin roofs. Houses are spaced with small yards. Settlement becomes more scattered towards upper slope areas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CULTURE -->
+<div class="content-section" id="culture">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Heritage & Faith</div>
+        <div class="section-title">Culture, Religion & Worship</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Dalimbari reflects <strong>Karbi cultural identity</strong> along with broader Assamese rural influence. Traditional social practices remain important and community participation is strong.</p>
+      <h3>Major Festivals</h3>
+    </div>
+    <ul class="fancy-list">
+      <li><strong>Rongker</strong> — Community worship festival</li>
+      <li><strong>Chomangkan</strong> — Traditional death ceremony/festival</li>
+    </ul>
+    <div class="prose">
+      <p>The village is <span class="hl">majority Hindu</span>, mainly among the Karbi community. <strong>Christian and Muslim</strong> families also reside here alongside Bengali community presence.</p>
+      <h3>Places of Worship</h3>
+    </div>
+    <div class="worship-grid">
+      <div class="worship-card">
+        <span class="worship-icon">⛪</span>
+        <div class="worship-name">Dalimbari UCA Church</div>
+        <div class="worship-type">Church</div>
+      </div>
+      <div class="worship-card">
+        <span class="worship-icon">⛪</span>
+        <div class="worship-name">Dalimbari Baptist Church</div>
+        <div class="worship-type">Church</div>
+      </div>
+      <div class="worship-card">
+        <span class="worship-icon">🛕</span>
+        <div class="worship-name">Kali Mandir</div>
+        <div class="worship-type">Mandir</div>
+      </div>
+      <div class="worship-card">
+        <span class="worship-icon">🛕</span>
+        <div class="worship-name">Jaiguru Mandir</div>
+        <div class="worship-type">Mandir</div>
+      </div>
+      <div class="worship-card">
+        <span class="worship-icon">🛕</span>
+        <div class="worship-name">Durga Mandir</div>
+        <div class="worship-type">Mandir</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ECONOMY -->
+<div class="content-section" id="economy">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Livelihoods</div>
+        <div class="section-title">Occupation & Economy</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>The village economy is mainly based on primary activities and local services. Economic condition is generally <span class="hl">low to moderate</span>.</p>
+      <h3>Main Occupations</h3>
+    </div>
+    <ul class="fancy-list">
+      <li><strong>Agriculture</strong> — paddy, vegetables, local crops (main occupation)</li>
+      <li><strong>Daily wage labour</strong> — seasonal and regular</li>
+      <li><strong>Small shops and market-based work</strong> — bazar activities</li>
+      <li><strong>Animal husbandry</strong> — household-level keeping</li>
+    </ul>
+    <div class="prose">
+      <h3>Agriculture & Cropping</h3>
+      <p>Agriculture depends heavily on rainfall. <strong>Paddy cultivation</strong> in low-lying plots, <strong>vegetables and seasonal crops</strong> in small fields, and in some hillside zones, <strong>jhum/shifting cultivation</strong> is also practiced.</p>
+      <h3>Tea Gardens</h3>
+      <p>Dalimbari has <strong>two tea garden areas</strong> providing important local wage opportunities.</p>
+    </div>
+    <ul class="fancy-list ordered">
+      <li>Tea garden <strong>near the Chinanadi river side</strong></li>
+      <li>Tea garden <strong>near Dalimbari Bill (Beel)</strong></li>
+    </ul>
+    <div class="photo-card">
+      <span class="photo-icon">🍃</span>
+      <div class="photo-label">Plate 6 — Tea garden (Chinanadi side) | Plate 7 — Tea garden (Dalimbari Beel side)</div>
+    </div>
+    <div class="prose">
+      <h3>Market & Trade</h3>
+      <p>Dalimbari has <span class="hl">one daily market</span> playing a central role in village life. For larger purchases, people depend on nearby towns like Diphu.</p>
+    </div>
+    <div class="photo-card">
+      <span class="photo-icon">🛒</span>
+      <div class="photo-label">Plate 8 — Daily market scene in Dalimbari</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SOCIO-ECONOMIC SECTION (NEW) -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="socio-section" id="socio">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Analysis</div>
+        <div class="section-title">Socio-Economic Development & Activities</div>
+      </div>
+    </div>
+
+    <div class="data-note-box">
+      <p>⚠️ <strong>Important Note:</strong> No official census data, exact literacy rate, or total population figure is available from direct field observation for Dalimbari Gaon specifically. Writing invented percentages would be academically dishonest. Figures shown below are <strong>estimated approximations</strong> based on field observation, settlement pattern, and typical rural Karbi Anglong district demographics — clearly labeled as estimates.</p>
+    </div>
+
+    <!-- ECONOMIC STRUCTURE -->
+    <div class="prose"><h3>1. Economic Structure — Three Sectors</h3></div>
+    <div class="econ-structure">
+      <div class="econ-card primary">
+        <div class="econ-sector">Primary Sector — Dominant</div>
+        <h4>Agriculture & Farming</h4>
+        <ul>
+          <li>Paddy (main crop)</li>
+          <li>Vegetables & seasonal crops</li>
+          <li>Jhum/shifting cultivation (hills)</li>
+          <li>Rainfall-dependent → unstable income</li>
+          <li>Animal husbandry (household level)</li>
+        </ul>
+      </div>
+      <div class="econ-card secondary">
+        <div class="econ-sector">Secondary Sector — Support</div>
+        <h4>Wage Labour & Tea Gardens</h4>
+        <ul>
+          <li>Daily wage work (common)</li>
+          <li>Tea garden employment (2 areas)</li>
+          <li>Seasonal construction work</li>
+          <li>Irregular income source</li>
+        </ul>
+      </div>
+      <div class="econ-card tertiary">
+        <div class="econ-sector">Tertiary Sector — Minor</div>
+        <h4>Market & Small Business</h4>
+        <ul>
+          <li>One daily market</li>
+          <li>Small shops & trade</li>
+          <li>Transport-related work</li>
+          <li>Minimum scale</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SOCIO DEVELOPMENT INDICATORS -->
+    <div class="prose"><h3>2. Socio-Development Indicators</h3></div>
+    <div class="indicator-grid">
+      <div class="indicator-card">
+        <div class="ind-icon">🏫</div>
+        <div>
+          <div class="ind-label">8 Schools Present</div>
+          <div class="ind-status pos">✓ Positive — education access exists</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">🏥</div>
+        <div>
+          <div class="ind-label">Health Sub-Centre</div>
+          <div class="ind-status pos">✓ Positive — primary care available</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">🛒</div>
+        <div>
+          <div class="ind-label">Daily Market</div>
+          <div class="ind-status pos">✓ Positive — local commerce active</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">🚌</div>
+        <div>
+          <div class="ind-label">Bus & Auto Transport</div>
+          <div class="ind-status pos">✓ Positive — connectivity exists</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">🛣️</div>
+        <div>
+          <div class="ind-label">Poor Road Condition</div>
+          <div class="ind-status neg">✗ Negative — major bottleneck</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">💧</div>
+        <div>
+          <div class="ind-label">Water Supply Issues</div>
+          <div class="ind-status neg">✗ Negative — seasonal shortage</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">💼</div>
+        <div>
+          <div class="ind-label">Limited Employment</div>
+          <div class="ind-status neg">✗ Negative — no diversification</div>
+        </div>
+      </div>
+      <div class="indicator-card">
+        <div class="ind-icon">📱</div>
+        <div>
+          <div class="ind-label">Weak Internet/Network</div>
+          <div class="ind-status neg">✗ Negative — digital gap</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <p>"Dalimbari reflects a typical rural economy where natural resources are strong but infrastructure limits growth. Development exists, but basic infrastructure is weak — which slows overall progress."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- POPULATION & LITERACY SECTION (NEW) -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="pop-lit-section" id="popdata">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Demographic Data</div>
+        <div class="section-title">Population, Literacy & Occupational Data</div>
+      </div>
+    </div>
+
+    <div class="data-note-box">
+      <p>📌 <strong>Dalimbari Gaon Population:</strong> No exact census figure is available from field observation. However, based on the number of habitation zones (9 localities), multiple schools, and market size, the estimated population of Dalimbari Gaon and surrounding hamlets is approximately <strong>2,000–3,500 people</strong> — a small to medium rural village.</p>
+      <p style="margin-top:10px">📌 <strong>Literacy Rate:</strong> Exact data not officially recorded during field visit. Based on the presence of 8 schools and typical West Karbi Anglong district literacy rate (approx. 69.5% as per Census 2011 district trends), an <strong>estimated literacy rate of 60–68%</strong> is reasonable for Dalimbari area — below national average (74.04%), reflecting rural literacy gaps.</p>
+    </div>
+
+    <div class="highlight-cards">
+      <div class="highlight-card green-card">
+        <div class="hc-num">~2,500</div>
+        <div class="hc-label">Estimated Population</div>
+        <div class="hc-note">Field estimate (not official census)</div>
+      </div>
+      <div class="highlight-card amber-card">
+        <div class="hc-num">~64%</div>
+        <div class="hc-label">Estimated Literacy Rate</div>
+        <div class="hc-note">Below national avg (74.04%)</div>
+      </div>
+      <div class="highlight-card blue-card">
+        <div class="hc-num">9</div>
+        <div class="hc-label">Habitation Zones</div>
+        <div class="hc-note">Spread across localities</div>
+      </div>
+      <div class="highlight-card teal-card">
+        <div class="hc-num">8</div>
+        <div class="hc-label">Schools Present</div>
+        <div class="hc-note">LP to Secondary level</div>
+      </div>
+    </div>
+
+    <!-- OCCUPATIONAL % with bars -->
+    <div class="prose"><h3>Estimated Occupational Distribution</h3>
+    <p>Based on field observation and discussions with villagers, the approximate occupational breakdown is:</p>
+    </div>
+
+    <div class="occ-bar-wrap" id="occBars">
+      <div class="occ-bar-item">
+        <div class="occ-bar-label"><span>🌾 Agriculture & Farming</span><span>~50%</span></div>
+        <div class="occ-bar-track"><div class="occ-bar-fill agri" data-width="50"></div></div>
+      </div>
+      <div class="occ-bar-item">
+        <div class="occ-bar-label"><span>🔨 Daily Wage Labour</span><span>~25%</span></div>
+        <div class="occ-bar-track"><div class="occ-bar-fill wage" data-width="25"></div></div>
+      </div>
+      <div class="occ-bar-item">
+        <div class="occ-bar-label"><span>🍃 Tea Garden Work</span><span>~12%</span></div>
+        <div class="occ-bar-track"><div class="occ-bar-fill tea" data-width="12"></div></div>
+      </div>
+      <div class="occ-bar-item">
+        <div class="occ-bar-label"><span>🛒 Small Business / Market</span><span>~8%</span></div>
+        <div class="occ-bar-track"><div class="occ-bar-fill biz" data-width="8"></div></div>
+      </div>
+      <div class="occ-bar-item">
+        <div class="occ-bar-label"><span>📋 Other / Service / Misc</span><span>~5%</span></div>
+        <div class="occ-bar-track"><div class="occ-bar-fill other" data-width="5"></div></div>
+      </div>
+    </div>
+
+    <div class="data-note-box">
+      <p>⚠️ <strong>Note:</strong> These percentages are <strong>field-estimated approximations</strong> based on observation and discussion. They are NOT official census data. In any exam/report, write: <em>"Exact occupational data is not available from field observation; figures are estimated based on local discussions."</em></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- CHARTS & GRAPHS SECTION (NEW) -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="charts-section" id="charts">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Data Visualization</div>
+        <div class="section-title">Graphs & Statistical Data</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+
+      <!-- CHART 1: Pie — Occupational Distribution -->
+      <div class="chart-card">
+        <div class="chart-title">Occupational Distribution</div>
+        <div class="chart-subtitle">Pie Diagram — Dalimbari Gaon (Estimated)</div>
+        <canvas id="pieOccupation" height="260"></canvas>
+        <div class="chart-note">🥧 Pie Diagram showing approximate % of people in each occupation. Agriculture dominates at ~50%. Formula: Angle = (Value ÷ Total) × 360°</div>
+      </div>
+
+      <!-- CHART 2: Bar — Village Facilities Count -->
+      <div class="chart-card">
+        <div class="chart-title">Village Facilities Count</div>
+        <div class="chart-subtitle">Bar Graph — Number of Each Facility</div>
+        <canvas id="barFacilities" height="260"></canvas>
+        <div class="chart-note">📊 Bar Graph showing count of facilities. Each bar = one category. Useful for comparing quantities at a glance.</div>
+      </div>
+
+      <!-- CHART 3: Line — India Population Growth 1901–2011 -->
+      <div class="chart-card chart-full">
+        <div class="chart-title">India — Decadal Population Growth (1901–2011)</div>
+        <div class="chart-subtitle">Line Graph — Census Data (in Crores)</div>
+        <canvas id="lineIndiaPop" height="160"></canvas>
+        <div class="chart-note">📈 Line Graph showing India's population growth trend from 23.84 crore (1901) to 121.08 crore (2011). Formula: Growth Rate (%) = [(P₂ − P₁) ÷ P₁] × 100. Trend: Slow early growth → rapid acceleration after 1951 due to improved healthcare and reduced death rates.</div>
+      </div>
+
+      <!-- CHART 4: Bar — India Literacy Rate by Selected States (2011) -->
+      <div class="chart-card chart-full">
+        <div class="chart-title">State-wise Literacy Rate — India (Census 2011)</div>
+        <div class="chart-subtitle">Bar Graph — Top & Comparison States</div>
+        <canvas id="barLiteracy" height="160"></canvas>
+        <div class="chart-note">📊 Kerala had the highest literacy rate (93.91%) in 2011. Bihar had the lowest (63.82%). National average = 74.04%. Assam = 72.19%. West Karbi Anglong area estimated ~69.5%.</div>
+      </div>
+
+      <!-- CHART 5: Pie — Religion Composition (Dalimbari estimated) -->
+      <div class="chart-card">
+        <div class="chart-title">Religious Composition</div>
+        <div class="chart-subtitle">Pie Diagram — Dalimbari Gaon (Observed)</div>
+        <canvas id="pieReligion" height="260"></canvas>
+        <div class="chart-note">🥧 Based on field observation of worship places (3 mandirs, 2 churches) and community discussions. Majority Hindu/Karbi traditional.</div>
+      </div>
+
+      <!-- CHART 6: Bar — Decadal Growth Rate India -->
+      <div class="chart-card">
+        <div class="chart-title">Decadal Growth Rate of India</div>
+        <div class="chart-subtitle">Bar Graph — % Change Per Decade (1901–2011)</div>
+        <canvas id="barGrowthRate" height="260"></canvas>
+        <div class="chart-note">📊 Growth rate peaked in 1961–71 (24.80%). After 1981 it steadily declined due to family planning. 2001–2011 rate = 17.64%.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FACILITIES -->
+<div class="content-section" id="facilities">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Infrastructure</div>
+        <div class="section-title">Village Facilities</div>
+      </div>
+    </div>
+
+    <div class="facility-grid">
+      <div class="facility-item"><span class="fac-icon">🏫</span><div><div class="fac-name">Schools</div><div class="fac-note">8 schools (LP to High)</div></div><span class="fac-badge badge-ok">8</span></div>
+      <div class="facility-item"><span class="fac-icon">🏥</span><div><div class="fac-name">Health Sub-Centre</div><div class="fac-note">Primary health care</div></div><span class="fac-badge badge-ok">✓</span></div>
+      <div class="facility-item"><span class="fac-icon">💧</span><div><div class="fac-name">Water Supply</div><div class="fac-note">Needs maintenance</div></div><span class="fac-badge badge-warn">2</span></div>
+      <div class="facility-item"><span class="fac-icon">🛒</span><div><div class="fac-name">Daily Market</div><div class="fac-note">Central trading zone</div></div><span class="fac-badge badge-ok">✓</span></div>
+      <div class="facility-item"><span class="fac-icon">⛳</span><div><div class="fac-name">Playground</div><div class="fac-note">Community youth space</div></div><span class="fac-badge badge-ok">✓</span></div>
+      <div class="facility-item"><span class="fac-icon">🚌</span><div><div class="fac-name">Public Transport</div><div class="fac-note">Bus & auto-rickshaw</div></div><span class="fac-badge badge-ok">✓</span></div>
+      <div class="facility-item"><span class="fac-icon">🍃</span><div><div class="fac-name">Tea Gardens</div><div class="fac-note">Local wage source</div></div><span class="fac-badge badge-ok">2</span></div>
+      <div class="facility-item"><span class="fac-icon">🛣️</span><div><div class="fac-name">Roads</div><div class="fac-note">Weak/broken stretches</div></div><span class="fac-badge badge-poor">Poor</span></div>
+      <div class="facility-item"><span class="fac-icon">🙏</span><div><div class="fac-name">Places of Worship</div><div class="fac-note">2 churches, 3 mandirs</div></div><span class="fac-badge badge-ok">5</span></div>
+    </div>
+
+    <div class="prose"><h3>Education (8 Schools)</h3></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Total Schools</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">LP Schools</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">High/Secondary</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Other Schools</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>School Name</th><th>Level</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Adarsha Vidyalaya</td><td>Secondary</td><td>Major school in the area</td></tr>
+          <tr><td>2</td><td>Songomot Chinani LP School</td><td>LP</td><td>Primary level</td></tr>
+          <tr><td>3</td><td>Chinanadi LP School</td><td>LP</td><td>Near Chinanadi side</td></tr>
+          <tr><td>4</td><td>Chinani Dharmeshwer Engleng Memorial M.E. School</td><td>ME</td><td>Middle education</td></tr>
+          <tr><td>5</td><td>Chinani High School</td><td>High</td><td>Higher classes</td></tr>
+          <tr><td>6</td><td>Jatiyo Vidyalay</td><td>School</td><td>Local/private type</td></tr>
+          <tr><td>7</td><td>Dalimbari Prathmik Vidyalay</td><td>Primary</td><td>Primary schooling</td></tr>
+          <tr><td>8</td><td>Vivekananda School</td><td>School</td><td>Private school option</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CHALLENGES -->
+<div class="content-section" id="challenges">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Issues Identified</div>
+        <div class="section-title">Problems & Challenges</div>
+      </div>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card red"><h4>🛣️ Poor Road Condition</h4><p>Weak and broken stretches throughout the village. Situation worsens during monsoon, affecting school, market, and emergency travel.</p></div>
+      <div class="challenge-card amber"><h4>🏥 Limited Healthcare</h4><p>Health Care Sub-Centre exists but serious cases must travel far. Poor roads delay emergency referrals.</p></div>
+      <div class="challenge-card blue"><h4>💧 Seasonal Water Issues</h4><p>Two supply facilities exist but dry-season shortage and maintenance gaps remain concerns.</p></div>
+      <div class="challenge-card green"><h4>📱 Weak Connectivity</h4><p>Mobile network weak near hillside zones. Limited internet affects students and online service access.</p></div>
+      <div class="challenge-card amber"><h4>💼 Limited Employment</h4><p>Dependence on farming, tea garden, and wage labour. Fewer stable income options in off-season.</p></div>
+      <div class="challenge-card blue"><h4>📖 Education Gaps</h4><p>Schools lack digital facilities and libraries. Monsoon disrupts student attendance due to road conditions.</p></div>
+    </div>
+    <div class="quote-box">
+      <p>Even with transport availability, the road condition is poor, weak, and broken in several parts. During monsoon, roads become worse — affecting school travel, market supply, and hospital referral during emergencies.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUGGESTIONS -->
+<div class="content-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Recommendations</div>
+        <div class="section-title">Suggestions</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Immediate improvement of roads with stronger materials and proper side-drainage systems.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Regular maintenance of both water supply facilities; awareness campaigns about safe water practices.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Strengthen the Health Care Sub-Centre — medicine availability, regular staff presence, and basic equipment.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Upgrade school facilities: computers, library materials, playground and sports support infrastructure.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Promote skill training and local employment programs especially for youth to reduce seasonal unemployment.</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-text">Improve communication networks and internet access for education and digital services.</div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-text">Protect slope areas from erosion through plantation drives and proper drainage management.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<div class="content-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">What I Learned</div>
+        <div class="section-title">Personal Reflection</div>
+      </div>
+    </div>
+    <div class="reflection">
+      <p>This field visit helped me understand the real situation of a rural village beyond textbooks. Dalimbari is rich in nature and culture, and people work hard with strong unity.</p>
+      <p>I learned that rural economy = agriculture dependent. Infrastructure (roads, water) decides development speed. Education exists but quality matters. Employment diversification is missing.</p>
+      <p>Development must be balanced — roads, education, water, health, and employment all need to improve together for real progress. No single change is enough; it takes a whole-village approach.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="content-section" id="conclusion">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">15</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Final Summary</div>
+        <div class="section-title">Conclusion</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Dalimbari Gaon in West Karbi Anglong is a developing rural village with strong Karbi cultural roots, diverse communities, and important natural surroundings. The village has key facilities — a <strong>daily market, playground, two water supply facilities, a health care sub-centre, public transport, eight schools, two tea garden areas, and five places of worship</strong>.</p>
+      <p>However, poor road conditions and limited healthcare capacity remain the most pressing challenges. With proper planning, road improvement, facility maintenance, and support for education and employment, <span class="hl">Dalimbari can develop further while preserving its traditions and environment.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- RECENTLY ASKED QUESTIONS (RAQ) — NEW SECTION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="faq-section" id="raq">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">16</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Exam Preparation</div>
+        <div class="section-title">Recently Asked Questions (RAQ)</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <p>📖 These questions are commonly asked in exams related to this field report and Geography practical topics. Each answer is given in <strong>English</strong> and <strong>Hinglish</strong> for better understanding.</p>
+    </div>
+
+    <div class="faq-grid">
+
+      <!-- CATEGORY: RESEARCH BASICS -->
+      <div style="margin:24px 0 12px"><span class="faq-category cat-research">🔬 Research Basics</span></div>
+
+      <!-- Q1 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">1</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">Why was this topic/village (gaon) selected?</div>
+            <div class="faq-q-sub">Is gaon/topic kyun choose kiya gaya?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              Dalimbari Gaon was selected for this field study because it is a representative rural settlement of West Karbi Anglong district, Assam. The village offers a combination of features that are important for geographical study — a diverse community (Karbi, Bengali, Garo), mixed terrain (hills + plains), multiple land use types (agriculture, tea garden, market), and visible development gaps (poor roads, water issues, healthcare limits). Studying Dalimbari helps connect classroom theory with real field situations. Additionally, being a local village made primary data collection through direct observation and informal interviews possible and practical.
+            </div>
+            <div class="hinglish">
+              Dalimbari Gaon ko isliye select kiya gaya kyunki yeh West Karbi Anglong ka ek typical rural village hai. Yahan mixed terrain hai — hills bhi hain, plains bhi. Alag-alag community rehti hai — Karbi, Bengali, Garo. Agriculture, tea garden, market — sab kuch hai. Aur roads, water, health jaisi basic problems bhi clearly dikhti hain. Iske alawa, local village hone ki wajah se direct observation aur local logon se baat karna aasan tha. Isliye yeh study ke liye perfect choice tha.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">2</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is meant by "region"?</div>
+            <div class="faq-q-sub">"Region" ka matlab kya hota hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              A <strong>region</strong> is a defined area of the earth's surface that has certain common characteristics — physical, cultural, economic, or administrative — that distinguish it from surrounding areas. A region can be defined by natural features (like a river basin, mountain range), human features (language, culture), or administrative divisions (district, state). For example, West Karbi Anglong is an administrative-geographical region with distinct tribal culture, hilly terrain, and forest cover. Dalimbari Gaon lies within this region and shares its characteristics.
+            </div>
+            <div class="hinglish">
+              "Region" matlab ek aisa defined area jisme kuch common characteristics hoti hain — physical, cultural, economic ya administrative. Jaise West Karbi Anglong ek region hai — hills hain, tribal culture hai, forest cover hai. Yeh surrounding areas se alag hai. Region natural features se bhi define ho sakta hai (river basin, mountains) ya administrative basis par (district, state). Dalimbari Gaon is region ke andar aata hai aur iski characteristics share karta hai.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">3</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is the conclusion of the study?</div>
+            <div class="faq-q-sub">Is study ka conclusion kya hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              Dalimbari Gaon is a developing rural village with strong Karbi cultural identity and natural richness. The village has important facilities — 8 schools, a daily market, health sub-centre, transport, 2 tea gardens, and 5 places of worship. The economy is primarily agriculture-based with low to moderate development. The key challenges are poor road conditions, limited healthcare, water supply gaps, and lack of employment diversification. With balanced development — road improvement, healthcare strengthening, skill training, and digital connectivity — Dalimbari has the potential to grow while preserving its traditions and natural environment.
+            </div>
+            <div class="hinglish">
+              Dalimbari Gaon ek developing rural village hai — strong Karbi culture hai, nature bhi sundar hai. 8 schools, daily market, health sub-centre, transport — sab kuch hai basic level par. Economy mainly agriculture-based hai, development low to moderate hai. Main problems hain — kharab roads, weak healthcare, water ki kami, aur limited jobs. Agar roads theek ho jaayein, healthcare strengthen ho, skill training mile, aur internet aaye — toh Dalimbari bahut better ho sakta hai, apni tradition aur nature ko bachaate hue.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">4</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">Which methods were used for data collection?</div>
+            <div class="faq-q-sub">Data collection ke liye kaunse methods use kiye gaye?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              The following methods were used for data collection in this field study:<br><br>
+              <strong>1. Primary Data Collection:</strong> Direct observation of roads, market, schools, water points, and transport. Transect walk through different localities. Informal interviews and discussions with local residents.<br><br>
+              <strong>2. Listing Method:</strong> Making a list of schools, worship places, and public facilities.<br><br>
+              <strong>3. Observation Method:</strong> Recording physical features, land use, terrain, and water bodies during the field visit.<br><br>
+              No formal questionnaire survey was used; primary data through observation and informal discussion was the main approach.
+            </div>
+            <div class="hinglish">
+              Is field study mein in methods ka use kiya gaya:<br><br>
+              <strong>1. Primary Data:</strong> Direct observation — roads, market, schools, water supply — khud jaake dekha. Transect walk kiya alag-alag localities mein. Local logon se informal baat ki.<br><br>
+              <strong>2. Listing Method:</strong> Schools, worship places, public facilities ki list banayi.<br><br>
+              <strong>3. Observation Method:</strong> Physical features, terrain, water bodies — field visit ke dauran record kiya.<br><br>
+              Koi formal questionnaire survey nahi kiya gaya. Direct observation aur informal discussion se primary data collect kiya gaya.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY: GRAPHICAL REPRESENTATION -->
+      <div style="margin:24px 0 12px"><span class="faq-category cat-graph">📊 Graphical Representation</span></div>
+
+      <!-- Q5 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">5</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is a line graph?</div>
+            <div class="faq-q-sub">Line graph kya hota hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              A <strong>line graph</strong> is a type of graphical representation in which data points are plotted on a coordinate system (X and Y axes) and connected by straight lines. It is used to show <strong>trends over time</strong> — how a variable changes across a period. In Geography, line graphs are commonly used to show population growth, rainfall variation, temperature trends, etc. The X-axis usually represents time (years, months) and the Y-axis represents the quantity (population, rainfall in mm, etc.).
+            </div>
+            <div class="hinglish">
+              Line graph ek aisa graphical representation hai jisme data points ko X aur Y axes par plot kiya jaata hai aur straight lines se connect kiya jaata hai. Yeh time ke saath kisi cheez ke change ka trend dikhane ke liye use hota hai — jaise population growth, temperature, rainfall. X-axis par time (years, months) hoti hai, Y-axis par quantity (population, rainfall mm etc.) hoti hai. Geography mein population growth dikhane ke liye yeh sabse common method hai.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">6</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is the formula used in a line graph?</div>
+            <div class="faq-q-sub">Line graph mein kaunsa formula use hota hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              For a line graph showing population growth, the key formula used is:<br><br>
+              <strong>Decadal Growth Rate (%) = [(P₂ − P₁) ÷ P₁] × 100</strong><br><br>
+              Where: P₁ = Population at the beginning of the decade | P₂ = Population at the end of the decade<br><br>
+              Example: India 1991 = 84.63 crore, 2001 = 102.87 crore<br>
+              Growth Rate = [(102.87 − 84.63) ÷ 84.63] × 100 = 21.54%<br><br>
+              The scale on both axes must be uniform. X-axis = years (equal intervals), Y-axis = population values.
+            </div>
+            <div class="hinglish">
+              Line graph mein population growth ke liye yeh formula use hota hai:<br><br>
+              <strong>Decadal Growth Rate (%) = [(P₂ − P₁) ÷ P₁] × 100</strong><br><br>
+              Jahan: P₁ = decade ki shuruat ki population | P₂ = decade ke end ki population<br><br>
+              Example: India 1991 = 84.63 crore, 2001 = 102.87 crore<br>
+              Growth Rate = [(102.87 − 84.63) ÷ 84.63] × 100 = 21.54%<br><br>
+              Dono axes par scale uniform hona chahiye. X-axis par years (equal intervals), Y-axis par population values.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">7</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">Explain the trend of decadal population growth rate (1901–2011).</div>
+            <div class="faq-q-sub">1901–2011 tak India ki decadal population growth rate ka trend explain karo.</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              India's decadal population growth rate (1901–2011) shows the following trend:<br><br>
+              • <strong>1901–1921:</strong> Very slow growth (~5%). Epidemics, famines, poor healthcare.<br>
+              • <strong>1921:</strong> Called the "Year of Great Divide" — population growth turned positive permanently.<br>
+              • <strong>1921–1951:</strong> Gradually increasing (10–15%).<br>
+              • <strong>1951–1981:</strong> High growth phase — peaked at 24.80% (1961–71) due to better healthcare, reduced death rate, high birth rate.<br>
+              • <strong>1981–2011:</strong> Slowly declining — 23.87% → 21.54% → 17.64% — due to family planning, education, urbanization.<br><br>
+              Overall trend: Slow → Rapid Growth → Gradual Decline.
+            </div>
+            <div class="hinglish">
+              India ki decadal population growth rate ka trend 1901–2011:<br><br>
+              • <strong>1901–1921:</strong> Bahut slow growth (~5%). Famines, epidemics, kharab healthcare.<br>
+              • <strong>1921:</strong> "Year of Great Divide" — population growth permanently positive ho gaya.<br>
+              • <strong>1921–1951:</strong> Gradually badh raha tha (10–15%).<br>
+              • <strong>1951–1981:</strong> High growth — peak 24.80% (1961–71) — better healthcare, death rate kama, birth rate high.<br>
+              • <strong>1981–2011:</strong> Slowly ghatta — family planning, education, urbanization ki wajah se.<br><br>
+              Overall trend: Slow → Rapid Growth → Gradual Decline.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">8</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is a band graph?</div>
+            <div class="faq-q-sub">Band graph kya hota hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              A <strong>band graph</strong> (also called a divided bar graph or stacked bar graph) is a type of graphical representation in which multiple components of data are shown as stacked bands/sections within a single bar. Each bar is divided into different sections/bands showing the relative proportion of each component. It is useful for comparing the total as well as the composition of data. For example, a band graph can show the total population of India divided into rural and urban population for different census years — both the total AND the proportion of each are visible at once.
+            </div>
+            <div class="hinglish">
+              Band graph (divided bar graph ya stacked bar graph bhi kehte hain) ek aisa graph hota hai jisme ek hi bar ke andar multiple components ko stacked bands/sections ke roop mein dikhaya jaata hai. Har section ek component ka proportion dikhata hai. Isse total bhi dikh jaata hai aur composition bhi. Jaise — India ki total population ko rural aur urban mein divide karke alag-alag census years ke liye ek band graph mein dikhaya ja sakta hai. Yeh comparison aur proportion dono ke liye useful hai.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">9</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What are the steps to construct a band graph?</div>
+            <div class="faq-q-sub">Band graph banane ke steps kya hain?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              Steps to construct a band graph:<br><br>
+              <strong>Step 1:</strong> Collect data — total values and their components for each category/year.<br>
+              <strong>Step 2:</strong> Convert component values into percentages of the total (if using percentage band graph).<br>
+              <strong>Step 3:</strong> Draw X and Y axes. Y-axis = 0 to 100% (or total value). X-axis = categories/years.<br>
+              <strong>Step 4:</strong> Draw equal-width bars for each category.<br>
+              <strong>Step 5:</strong> Divide each bar into sections according to component percentages, starting from the bottom.<br>
+              <strong>Step 6:</strong> Fill each section with different colours/patterns.<br>
+              <strong>Step 7:</strong> Add a legend, title, and scale labels.<br>
+              <strong>Step 8:</strong> Write the percentage/value inside or beside each section for clarity.
+            </div>
+            <div class="hinglish">
+              Band graph banane ke steps:<br><br>
+              <strong>Step 1:</strong> Data collect karo — total values aur unke components.<br>
+              <strong>Step 2:</strong> Components ko percentage mein convert karo (agar % band graph banani hai).<br>
+              <strong>Step 3:</strong> X aur Y axes banao. Y-axis = 0 se 100%. X-axis = categories/years.<br>
+              <strong>Step 4:</strong> Har category ke liye equal-width bars banao.<br>
+              <strong>Step 5:</strong> Har bar ko neeche se upar tak components ke proportion mein divide karo.<br>
+              <strong>Step 6:</strong> Alag-alag sections ko alag colours/patterns se fill karo.<br>
+              <strong>Step 7:</strong> Legend, title, aur scale labels add karo.<br>
+              <strong>Step 8:</strong> Har section ke andar ya baad mein % ya value likho.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">10</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is a pie diagram?</div>
+            <div class="faq-q-sub">Pie diagram kya hota hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              A <strong>pie diagram</strong> (also called a pie chart or circle graph) is a circular statistical graphic divided into slices to illustrate the proportion of each component in a total. Each slice represents a category, and its size is proportional to the percentage it contributes to the total. The full circle represents 100% (or 360°). Pie diagrams are used when you want to show the relative share of different components of a whole — for example, occupational distribution of a village, land use composition, or religious composition.
+            </div>
+            <div class="hinglish">
+              Pie diagram (pie chart ya circle graph bhi kehte hain) ek circular graph hota hai jisme ek puri circle ko alag-alag slices mein divide kiya jaata hai — har slice ek component ka proportion dikhata hai. Poori circle = 100% = 360°. Jitna bada slice, utna bada share. Yeh tab use kiya jaata hai jab aapko kisi whole ka composition dikhana ho — jaise village mein occupation distribution, land use, ya religion composition. Dalimbari ke liye humne occupation distribution ka pie diagram banaya hai.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">11</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is the formula for constructing a pie diagram?</div>
+            <div class="faq-q-sub">Pie diagram banane ka formula kya hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              The formula for calculating the angle of each slice in a pie diagram is:<br><br>
+              <strong>Angle (°) = (Component Value ÷ Total Value) × 360°</strong><br><br>
+              Or equivalently:<br>
+              <strong>Angle (°) = Percentage of Component × 3.6</strong><br><br>
+              Steps: (1) Find total of all values. (2) Calculate % of each component: (Value ÷ Total) × 100. (3) Calculate angle: % × 3.6. (4) Draw a circle. (5) Using a protractor, mark each sector starting from 12 o'clock position. (6) Fill with different colours and add a legend.<br><br>
+              Example (Dalimbari Occupation):<br>
+              Agriculture 50% → 50 × 3.6 = 180°<br>
+              Wage Labour 25% → 25 × 3.6 = 90°<br>
+              Tea Garden 12% → 12 × 3.6 = 43.2°<br>
+              Business 8% → 8 × 3.6 = 28.8°<br>
+              Others 5% → 5 × 3.6 = 18°
+            </div>
+            <div class="hinglish">
+              Pie diagram banane ka formula:<br><br>
+              <strong>Angle (°) = (Component Value ÷ Total Value) × 360°</strong><br><br>
+              Ya:<br>
+              <strong>Angle (°) = Component ka % × 3.6</strong><br><br>
+              Steps: (1) Sabhi values ka total nikalo. (2) Har component ka % = (Value ÷ Total) × 100. (3) Angle = % × 3.6. (4) Circle banao. (5) Protractor se 12 baje ki position se sectors mark karo. (6) Alag colours se fill karo aur legend add karo.<br><br>
+              Dalimbari example:<br>
+              Agriculture 50% → 50 × 3.6 = 180°<br>
+              Wage Labour 25% → 25 × 3.6 = 90°<br>
+              Tea Garden 12% → 43.2°<br>
+              Business 8% → 28.8°<br>
+              Others 5% → 18°
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY: INDIAN DEMOGRAPHIC DATA -->
+      <div style="margin:24px 0 12px"><span class="faq-category cat-india">🇮🇳 Indian Demographic Data</span></div>
+
+      <!-- Q12 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">12</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">Describe the population growth of India (1901–2011).</div>
+            <div class="faq-q-sub">India ki population growth 1901 se 2011 tak describe karo.</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              India's population growth from 1901 to 2011 can be described in four phases:<br><br>
+              <strong>Phase 1 — Stagnant Phase (1901–1921):</strong> Population was about 23.84 to 25.13 crore. Growth was very slow due to famines, plague, epidemics, and high death rates.<br><br>
+              <strong>Phase 2 — Steady Growth (1921–1951):</strong> Population grew from 25.13 to 36.11 crore. Improved healthcare, reduced epidemics. 1921 is called the "Year of Great Divide."<br><br>
+              <strong>Phase 3 — Rapid Growth (1951–1981):</strong> Population surged from 36.11 to 68.33 crore. Green Revolution, better medicine, reduced infant mortality, but high birth rate remained. Peak growth rate 24.80% in 1961–71.<br><br>
+              <strong>Phase 4 — Slow Decline (1981–2011):</strong> Growth slowing — 102.87 crore (2001) to 121.08 crore (2011) with growth rate 17.64%. Family planning, education, urbanization reducing birth rates.
+            </div>
+            <div class="hinglish">
+              India ki population growth 1901–2011 ko 4 phases mein describe kar sakte hain:<br><br>
+              <strong>Phase 1 — Stagnant (1901–1921):</strong> Population ~23.84 se 25.13 crore. Bahut slow growth — famines, plague, epidemics, high death rate.<br><br>
+              <strong>Phase 2 — Steady Growth (1921–1951):</strong> 25.13 se 36.11 crore. Healthcare improve hua, epidemics kam hue. 1921 = "Year of Great Divide."<br><br>
+              <strong>Phase 3 — Rapid Growth (1951–1981):</strong> 36.11 se 68.33 crore. Green Revolution, better medicine, infant mortality kama. Growth rate peak = 24.80% (1961–71).<br><br>
+              <strong>Phase 4 — Slow Decline (1981–2011):</strong> 102.87 se 121.08 crore (2011). Growth rate = 17.64%. Family planning, education, urbanization — birth rate kama raha hai.
+            </div>
+
+            <div class="table-wrap" style="margin-top:16px">
+              <table>
+                <thead><tr><th>Year</th><th>Population (Crore)</th><th>Growth Rate (%)</th></tr></thead>
+                <tbody>
+                  <tr><td>1901</td><td>23.84</td><td>—</td></tr>
+                  <tr><td>1911</td><td>25.21</td><td>5.75</td></tr>
+                  <tr><td>1921</td><td>25.13</td><td>−0.31</td></tr>
+                  <tr><td>1931</td><td>27.90</td><td>11.00</td></tr>
+                  <tr><td>1941</td><td>31.87</td><td>14.22</td></tr>
+                  <tr><td>1951</td><td>36.11</td><td>13.31</td></tr>
+                  <tr><td>1961</td><td>43.92</td><td>21.51</td></tr>
+                  <tr><td>1971</td><td>54.82</td><td>24.80</td></tr>
+                  <tr><td>1981</td><td>68.33</td><td>24.66</td></tr>
+                  <tr><td>1991</td><td>84.63</td><td>23.87</td></tr>
+                  <tr><td>2001</td><td>102.87</td><td>21.54</td></tr>
+                  <tr><td>2011</td><td>121.08</td><td>17.64</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">13</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">What is the literacy rate of India?</div>
+            <div class="faq-q-sub">India ki literacy rate kya hai?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              According to the <strong>Census of India 2011</strong>, the national literacy rate of India is <strong>74.04%</strong>.<br><br>
+              • Male literacy rate: 82.14%<br>
+              • Female literacy rate: 65.46%<br><br>
+              This is a significant improvement from 64.83% in 2001. However, it still falls below the world average and shows gender disparity. Rural literacy is lower than urban literacy. The goal of 100% literacy (Total Literacy) is still being worked toward under various government schemes like Saakshar Bharat and NEP 2020.<br><br>
+              For Assam: 72.19% (2011). Estimated for Dalimbari area: ~60–68%.
+            </div>
+            <div class="hinglish">
+              Census of India 2011 ke anusaar India ki national literacy rate hai <strong>74.04%</strong>.<br><br>
+              • Male literacy: 82.14%<br>
+              • Female literacy: 65.46%<br><br>
+              2001 mein 64.83% tha — toh improvement hua hai. Lekin world average se abhi bhi kam hai aur gender disparity dikhi hai. Rural literacy urban se kam hai. 100% literacy ka goal abhi bhi achieve nahi hua — Saakshar Bharat aur NEP 2020 jaise programs chal rahe hain.<br><br>
+              Assam ki literacy: 72.19% (2011). Dalimbari area ke liye estimated: ~60–68%.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-num">14</div>
+          <div class="faq-q-text">
+            <div class="faq-q-main">Which state had the highest literacy rate according to the 2011 Census?</div>
+            <div class="faq-q-sub">2011 Census ke anusaar sabse zyada literacy rate kaunse state ki thi?</div>
+          </div>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="eng">
+              <strong>English:</strong><br>
+              According to the <strong>Census of India 2011</strong>:<br><br>
+              🥇 <strong>Kerala — 93.91%</strong> — Highest literacy rate in India.<br><br>
+              Kerala's high literacy is due to strong investment in education since the pre-independence era, high female literacy (91.98%), active panchayat role in education, and cultural emphasis on learning.<br><br>
+              Other high literacy states:<br>
+              • Lakshadweep: 91.85%<br>
+              • Mizoram: 91.33%<br>
+              • Tripura: 87.22%<br>
+              • Goa: 88.70%<br><br>
+              Lowest literacy state:<br>
+              🔻 <strong>Bihar — 63.82%</strong><br><br>
+              National Average: <strong>74.04%</strong><br>
+              Assam: <strong>72.19%</strong>
+            </div>
+            <div class="hinglish">
+              Census of India 2011 ke anusaar:<br><br>
+              🥇 <strong>Kerala — 93.91%</strong> — India mein sabse zyada literacy rate.<br><br>
+              Kerala ki high literacy ki wajah hain — pre-independence se hi education mein strong investment, high female literacy (91.98%), panchayat ka education mein active role, aur culture mein padhne ka emphasis.<br><br>
+              Aur high literacy states:<br>
+              • Lakshadweep: 91.85%<br>
+              • Mizoram: 91.33%<br>
+              • Tripura: 87.22%<br>
+              • Goa: 88.70%<br><br>
+              Sabse kam literacy:<br>
+              🔻 <strong>Bihar — 63.82%</strong><br><br>
+              National Average: <strong>74.04%</strong><br>
+              Assam: <strong>72.19%</strong>
+            </div>
+
+            <div class="table-wrap" style="margin-top:16px">
+              <table>
+                <thead><tr><th>Rank</th><th>State</th><th>Literacy Rate (2011)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Kerala</td><td>93.91%</td></tr>
+                  <tr><td>2</td><td>Lakshadweep</td><td>91.85%</td></tr>
+                  <tr><td>3</td><td>Mizoram</td><td>91.33%</td></tr>
+                  <tr><td>4</td><td>Goa</td><td>88.70%</td></tr>
+                  <tr><td>5</td><td>Tripura</td><td>87.22%</td></tr>
+                  <tr><td>—</td><td>Assam</td><td>72.19%</td></tr>
+                  <tr><td>—</td><td>India (National Avg)</td><td>74.04%</td></tr>
+                  <tr><td>Last</td><td>Bihar</td><td>63.82%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end faq-grid -->
+  </div>
+</div>
+
+<!-- Q&A QUICK REFERENCE -->
+<div class="qa-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">17</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">Quick Reference</div>
+        <div class="section-title">Key Questions About Dalimbari</div>
+      </div>
+    </div>
+    <div class="qa-item"><div class="qa-q">What is the main occupation of Dalimbari Gaon?</div><div class="qa-a">Agriculture is the main occupation, followed by wage labour and tea garden work. The economy is primarily sector-dependent with low diversification.</div></div>
+    <div class="qa-item"><div class="qa-q">How is the economic condition of the village?</div><div class="qa-a">The economic condition is low to moderate, with heavy dependence on primary activities like farming. Income is unstable due to rain-dependence and seasonal wage work.</div></div>
+    <div class="qa-item"><div class="qa-q">What crops are grown in Dalimbari Gaon?</div><div class="qa-a">Paddy is the main crop. Vegetables and seasonal crops are also grown. Jhum (shifting cultivation) is practiced in hillside zones.</div></div>
+    <div class="qa-item"><div class="qa-q">Are there employment opportunities besides farming?</div><div class="qa-a">Yes — people work in tea gardens (2 areas), daily wage labour, small market businesses, and some transport-related work. However, stable year-round employment is limited.</div></div>
+    <div class="qa-item"><div class="qa-q">What are the major development problems?</div><div class="qa-a">Poor roads (main issue), weak healthcare (sub-centre only), water supply shortage in dry season, limited employment options, and weak internet/mobile connectivity in hillside areas.</div></div>
+    <div class="qa-item"><div class="qa-q">Is the village developed?</div><div class="qa-a">Partially developed — basic facilities exist (schools, market, transport, health sub-centre) but infrastructure is weak, especially roads. Development is uneven across localities.</div></div>
+    <div class="qa-item"><div class="qa-q">What is the literacy condition?</div><div class="qa-a">Exact literacy rate is not available from field observation. Presence of 8 schools indicates moderate literacy. Estimated 60–68% based on district-level data — below national average of 74.04%.</div></div>
+    <div class="qa-item"><div class="qa-q">What is the population of Dalimbari Gaon?</div><div class="qa-a">No exact census figure was recorded during field visit. Based on 9 habitation zones, school count, and market size, estimated population is approximately 2,000–3,500 people.</div></div>
+  </div>
+</div>
+
+<!-- BIBLIOGRAPHY -->
+<div class="content-section">
+  <div class="wrap fade-in">
+    <div class="section-header">
+      <span class="section-num">18</span>
+      <div class="section-title-wrap">
+        <div class="section-tag">References</div>
+        <div class="section-title">Bibliography</div>
+      </div>
+    </div>
+    <ul class="fancy-list">
+      <li>Information collected through field visit observation (Date: ___/___/____)</li>
+      <li>Informal discussions with local residents and market people of Dalimbari Gaon</li>
+      <li>Basic regional understanding of West Karbi Anglong geography (textbook/notes)</li>
+      <li>Census of India 2011 — Population and Literacy Data (Government of India)</li>
+      <li>NCERT Geography Textbook — Practical Work in Geography, Class XI & XII</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Dalimbari Gaon</div>
+  <div class="f-divider"></div>
+  <p>West Karbi Anglong District, Assam &nbsp;·&nbsp; Amri Development Block</p>
+  <p style="margin-top:8px">Field Report prepared as part of academic Geography study</p>
+  <p style="margin-top:16px;font-size:0.75rem;opacity:0.4">© 2025 · For educational purposes only</p>
+</footer>
+
+<div class="watermark">R.Sangma</div>
+<a href="#" class="back-top" id="backTop" title="Back to top">↑</a>
+
+<script>
+// ── FAQ TOGGLE ──
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── BACK TO TOP ──
+const btn = document.getElementById('backTop');
+window.addEventListener('scroll',() => {
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+// ── OCCUPATION BARS ANIMATION ──
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.occ-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      barObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const occBars = document.getElementById('occBars');
+if(occBars) barObserver.observe(occBars);
+
+// ── CHART.JS CHARTS ──
+const forestColor = '#1a3d2b';
+const mossColor = '#2e6b4f';
+const sageColor = '#6b9e7e';
+const mintColor = '#a8d5b5';
+const amberColor = '#c8874a';
+const goldColor = '#d4a96a';
+const blueColor = '#7098c8';
+const purpleColor = '#9b7ec8';
+const redColor = '#e07070';
+const tealColor = '#2e9e9e';
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#6b7280';
+
+// Chart 1: Pie — Occupational Distribution
+new Chart(document.getElementById('pieOccupation'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Agriculture (~50%)', 'Wage Labour (~25%)', 'Tea Garden (~12%)', 'Small Business (~8%)', 'Others (~5%)'],
+    datasets: [{
+      data: [50, 25, 12, 8, 5],
+      backgroundColor: [forestColor, amberColor, mossColor, blueColor, purpleColor],
+      borderColor: '#fff',
+      borderWidth: 3,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 14, font: { size: 11 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.label}: ${ctx.raw}%`
+        }
+      }
+    },
+    cutout: '55%'
+  }
+});
+
+// Chart 2: Bar — Village Facilities
+new Chart(document.getElementById('barFacilities'), {
+  type: 'bar',
+  data: {
+    labels: ['Schools', 'Tea Gardens', 'Worship Places', 'Water Supply', 'Markets', 'Health Centres'],
+    datasets: [{
+      label: 'Count',
+      data: [8, 2, 5, 2, 1, 1],
+      backgroundColor: [forestColor, mossColor, amberColor, blueColor, sageColor, tealColor],
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(107,158,126,0.1)' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Chart 3: Line — India Population Growth 1901–2011
+new Chart(document.getElementById('lineIndiaPop'), {
+  type: 'line',
+  data: {
+    labels: ['1901','1911','1921','1931','1941','1951','1961','1971','1981','1991','2001','2011'],
+    datasets: [
+      {
+        label: 'Population (Crore)',
+        data: [23.84, 25.21, 25.13, 27.90, 31.87, 36.11, 43.92, 54.82, 68.33, 84.63, 102.87, 121.08],
+        borderColor: forestColor,
+        backgroundColor: 'rgba(26,61,43,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: forestColor,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        borderWidth: 2.5,
+        yAxisID: 'y'
+      },
+      {
+        label: 'Growth Rate (%)',
+        data: [null, 5.75, -0.31, 11.00, 14.22, 13.31, 21.51, 24.80, 24.66, 23.87, 21.54, 17.64],
+        borderColor: amberColor,
+        backgroundColor: 'rgba(200,135,74,0.06)',
+        fill: false,
+        tension: 0.4,
+        pointBackgroundColor: amberColor,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        borderWidth: 2.5,
+        borderDash: [6,3],
+        yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'top', labels: { padding: 16, font: { size: 11 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            if(ctx.datasetIndex === 0) return ` Population: ${ctx.raw} Crore`;
+            return ctx.raw !== null ? ` Growth Rate: ${ctx.raw}%` : '';
+          }
+        }
+      }
+    },
+    scales: {
+      y: {
+        type: 'linear', position: 'left',
+        title: { display: true, text: 'Population (Crore)' },
+        grid: { color: 'rgba(107,158,126,0.1)' }
+      },
+      y1: {
+        type: 'linear', position: 'right',
+        title: { display: true, text: 'Growth Rate (%)' },
+        grid: { drawOnChartArea: false },
+        min: -5, max: 30
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Chart 4: Bar — State-wise Literacy (India 2011)
+new Chart(document.getElementById('barLiteracy'), {
+  type: 'bar',
+  data: {
+    labels: ['Kerala', 'Lakshadweep', 'Mizoram', 'Goa', 'Tripura', 'India\n(National Avg)', 'Assam', 'W.Karbi Ang.\n(Est.)', 'Dalimbari\n(Est.)', 'Bihar'],
+    datasets: [{
+      label: 'Literacy Rate (%)',
+      data: [93.91, 91.85, 91.33, 88.70, 87.22, 74.04, 72.19, 69.50, 64.00, 63.82],
+      backgroundColor: [
+        '#1a5f2e','#1a6b35','#2e7a4a','#3a8a5a','#4a9a6a',
+        amberColor, sageColor, '#7098c8', '#9b7ec8', redColor
+      ],
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.raw}%` } }
+    },
+    scales: {
+      y: { beginAtZero: false, min: 55, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(107,158,126,0.1)' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Chart 5: Pie — Religion Composition
+new Chart(document.getElementById('pieReligion'), {
+  type: 'pie',
+  data: {
+    labels: ['Hindu (Karbi traditional)', 'Christian', 'Muslim', 'Others'],
+    datasets: [{
+      data: [60, 25, 10, 5],
+      backgroundColor: [amberColor, blueColor, tealColor, purpleColor],
+      borderColor: '#fff',
+      borderWidth: 3,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 14, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.raw}%` } }
+    }
+  }
+});
+
+// Chart 6: Bar — Decadal Growth Rate India
+new Chart(document.getElementById('barGrowthRate'), {
+  type: 'bar',
+  data: {
+    labels: ['1901-11','1911-21','1921-31','1931-41','1941-51','1951-61','1961-71','1971-81','1981-91','1991-01','2001-11'],
+    datasets: [{
+      label: 'Decadal Growth Rate (%)',
+      data: [5.75, -0.31, 11.00, 14.22, 13.31, 21.51, 24.80, 24.66, 23.87, 21.54, 17.64],
+      backgroundColor: ctx => {
+        const v = ctx.raw;
+        if(v < 0) return redColor;
+        if(v < 15) return sageColor;
+        if(v < 22) return amberColor;
+        return forestColor;
+      },
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` Growth Rate: ${ctx.raw}%` } }
+    },
+    scales: {
+      y: { beginAtZero: false, min: -5, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(107,158,126,0.1)' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Stat cards hover
+document.querySelectorAll('.stat-card').forEach(card => {
+  card.addEventListener('mouseenter', function(){ this.style.boxShadow = '0 12px 40px rgba(26,61,43,0.25)' });
+  card.addEventListener('mouseleave', function(){ this.style.boxShadow = '' });
+});
+</script>
+</body>
+</html>
